@@ -1,0 +1,40 @@
+; FContact is a SpIDE project
+project "FContact"
+version "1.0"
+type c
+forms 1
+kind form
+multitask 1
+init start
+file "MAIN.FRM"
+file "PERSON.FRM"
+file "ABOUT.FRM"
+file "MAIN.C"
+file "PEOPLE.C"
+file "VCF.C"
+file "PORT.C"
+menu "File"
+ item "Another book...\t^O" click=m_open
+ line
+ item "Import..." click=m_import
+ item "Export..." click=m_export
+ item "Send to FSheet" click=m_sheet
+ item "Birthdays to FCal" click=m_birthdays
+ line
+ item "Quit\t^Q" click=m_quit
+menu "Person"
+ item "New...\t^N" click=m_new
+ item "Change...\t^E" click=m_change
+ item "Delete\t^D" click=m_delete
+ item "Undo delete\t^Z" disabled click=m_undelete
+ line
+ item "Copy the address\t^C" click=m_copy
+ item "Copy the work address\t^K" click=m_copy_work
+ item "Paste\t^V" click=m_paste
+ line
+ item "Find...\t^F" click=m_find
+menu "Options"
+ item "Postcode before the town" click=m_order
+ item "Surname first" checked click=m_names
+ line
+ item "Theme..." click=theme_choose
